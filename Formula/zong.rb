@@ -1,8 +1,8 @@
-class Sortasing < Formula
+class Zong < Formula
   desc "Records your covers, files each take under its song, and rates it"
-  homepage "https://github.com/lafarguem/sortasing"
-  url "https://github.com/lafarguem/sortasing/archive/refs/tags/v0.15.2.tar.gz"
-  sha256 "d296bf18db179eb135bcacee5b2a1bfa638fbe4c9973cb6937f7d8120bc9c7b3"
+  homepage "https://github.com/lafarguem/zong"
+  url "https://github.com/lafarguem/zong/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "3b0171aac221d345accda39704f67f2e316632f38a938d586014b9738641aac6"
   license "MIT"
 
   depends_on "uv" => :build
@@ -21,17 +21,17 @@ class Sortasing < Formula
     ENV["UV_PROJECT_ENVIRONMENT"] = libexec.to_s
     system "uv", "sync", "--frozen", "--no-dev", "--no-editable",
            "--python", formula_opt_bin("python@3.14")/"python3.14"
-    bin.install_symlink libexec/"bin/sorta"
+    bin.install_symlink libexec/"bin/zong"
   end
 
   def caveats
     <<~EOS
-      Run `sorta init` to choose where recordings go and which microphone to use,
+      Run `zong init` to choose where recordings go and which microphone to use,
       add an optional Genius token, and download the models (about 1.9 GB).
     EOS
   end
 
   test do
-    assert_match "Record a take", shell_output("#{bin}/sorta --help")
+    assert_match "Record a take", shell_output("#{bin}/zong --help")
   end
 end
