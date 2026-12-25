@@ -1,8 +1,8 @@
-class Woodshed < Formula
+class Sortasing < Formula
   desc "Records your covers, files each take under its song, and rates it"
-  homepage "https://github.com/lafarguem/woodshed"
-  url "https://github.com/lafarguem/woodshed/archive/refs/tags/v0.14.0.tar.gz"
-  sha256 "437c2e1056d5ca048c9e24ff8c8c81b6c6fcee66761ac8dde12edbdb28cf5a4f"
+  homepage "https://github.com/lafarguem/sortasing"
+  url "https://github.com/lafarguem/sortasing/archive/refs/tags/v0.15.2.tar.gz"
+  sha256 "d296bf18db179eb135bcacee5b2a1bfa638fbe4c9973cb6937f7d8120bc9c7b3"
   license "MIT"
 
   depends_on "uv" => :build
@@ -21,17 +21,17 @@ class Woodshed < Formula
     ENV["UV_PROJECT_ENVIRONMENT"] = libexec.to_s
     system "uv", "sync", "--frozen", "--no-dev", "--no-editable",
            "--python", formula_opt_bin("python@3.14")/"python3.14"
-    bin.install_symlink libexec/"bin/shed"
+    bin.install_symlink libexec/"bin/sorta"
   end
 
   def caveats
     <<~EOS
-      Run `shed init` to choose where recordings go and which microphone to use,
+      Run `sorta init` to choose where recordings go and which microphone to use,
       add an optional Genius token, and download the models (about 1.9 GB).
     EOS
   end
 
   test do
-    assert_match "Record a take", shell_output("#{bin}/shed --help")
+    assert_match "Record a take", shell_output("#{bin}/sorta --help")
   end
 end
