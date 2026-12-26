@@ -1,8 +1,8 @@
 class Zong < Formula
   desc "Records your covers, files each take under its song, and rates it"
   homepage "https://github.com/lafarguem/zong"
-  url "https://github.com/lafarguem/zong/archive/refs/tags/v0.27.0.tar.gz"
-  sha256 "c1ecbc166492204e9865eabe05f1eb9fb46b587efa56aafaac665187a3888ce5"
+  url "https://github.com/lafarguem/zong/archive/refs/tags/v0.28.0.tar.gz"
+  sha256 "18f227e42b31083559cc903aaf3789c9ceaa47755d0de0276861b0021ed852bf"
   license "MIT"
 
   depends_on "rust" => :build
